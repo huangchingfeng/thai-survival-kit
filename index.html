@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泰語旅遊生存包 · 30 天開口說</title>
+<style>
+  :root{
+    --bg:#F5F8FC; --card:#FFFFFF; --ink:#0A1628; --ink2:#3A4A5E;
+    --line:#E2E9F2; --cyan:#00C2DE; --cyan-d:#0091B5; --navy:#0A1628;
+    --orange:#FF6B35; --green:#1FB57A; --shadow:0 4px 18px rgba(10,22,40,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:'Noto Sans TC','PingFang TC','Inter',system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    padding:0 0 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* Hero */
+  header{
+    background:linear-gradient(135deg,#0A1628 0%,#102A43 60%,#0A3D54 100%);
+    color:#fff;padding:34px 0 30px;text-align:center;
+  }
+  header .flag{font-size:34px}
+  header h1{font-size:26px;font-weight:800;margin:6px 0 4px;letter-spacing:.5px}
+  header p{color:#A9C4DC;font-size:14px;max-width:520px;margin:0 auto;padding:0 16px}
+  .badge{display:inline-block;background:rgba(0,194,222,.18);color:#5FE0F2;
+    border:1px solid rgba(0,194,222,.4);padding:3px 12px;border-radius:20px;
+    font-size:12px;margin-top:12px;font-weight:600}
+
+  /* Section */
+  section{margin-top:30px}
+  .sec-title{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;
+    margin-bottom:4px}
+  .sec-title .n{background:var(--cyan);color:#04303a;width:26px;height:26px;border-radius:8px;
+    display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+  .sec-sub{color:var(--ink2);font-size:13.5px;margin:0 0 16px 35px}
+
+  /* 30-day plan */
+  .weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+  .week{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 15px 16px;box-shadow:var(--shadow)}
+  .week h3{font-size:14px;color:var(--cyan-d);font-weight:800;margin-bottom:2px}
+  .week .days{font-size:11.5px;color:#8595A8;font-weight:600;margin-bottom:9px}
+  .week ul{list-style:none;font-size:13px;color:var(--ink2)}
+  .week li{padding:3px 0 3px 16px;position:relative}
+  .week li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;
+    border-radius:50%;background:var(--cyan)}
+  .week .task{margin-top:10px;font-size:12px;background:#FFF3EE;color:#C24A1E;
+    border-radius:8px;padding:7px 9px;font-weight:600}
+  .howto{background:#EAF7FA;border:1px solid #BEE7EF;border-radius:12px;padding:13px 15px;
+    font-size:13.5px;color:#0A4A5A;margin-top:14px}
+  .howto b{color:var(--cyan-d)}
+
+  /* Tone card */
+  .tones{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:6px 4px;box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#F0F5FA;color:var(--ink2);font-size:12px;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .tmark{font-size:18px;font-weight:800;color:var(--navy);font-family:'Inter',serif}
+  .tone-note{font-size:12.5px;color:var(--ink2);margin:9px 4px 0;padding-left:2px}
+
+  /* Phrase bank */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink2);
+    padding:7px 13px;border-radius:22px;font-size:13px;font-weight:600;cursor:pointer;
+    transition:.15s;user-select:none}
+  .chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .cards{display:grid;gap:11px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 15px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}
+  .card .body{flex:1;min-width:0}
+  .th{font-size:20px;font-weight:700;color:var(--navy);line-height:1.35}
+  .rom{font-size:14px;color:var(--cyan-d);font-weight:600;margin-top:1px}
+  .rom .accent{color:var(--orange)}
+  .zh{font-size:14.5px;color:var(--ink);margin-top:3px;font-weight:600}
+  .tip{font-size:12.5px;color:#7C8A9C;margin-top:5px;padding-left:10px;
+    border-left:2px solid #DCE6F0;line-height:1.5}
+  .tip b{color:var(--cyan-d)}
+  .must{display:inline-block;background:#FFEDE6;color:var(--orange);font-size:10.5px;
+    font-weight:800;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .play{flex:none;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--cyan),var(--cyan-d));color:#fff;font-size:19px;
+    display:grid;place-items:center;box-shadow:0 3px 9px rgba(0,145,181,.35);transition:.15s}
+  .play:active{transform:scale(.9)}
+  .cat-head{font-size:13px;color:#8595A8;font-weight:700;margin:4px 2px 2px;
+    text-transform:uppercase;letter-spacing:.5px}
+
+  /* AI box */
+  .aibox{background:linear-gradient(135deg,#0A1628,#10324A);border-radius:16px;
+    padding:20px;color:#DCEAF5}
+  .aibox h3{color:#fff;font-size:16px;margin-bottom:8px}
+  .aibox p{font-size:13.5px;color:#A9C4DC;margin-bottom:13px}
+  .prompt{background:rgba(0,0,0,.28);border:1px solid rgba(0,194,222,.25);border-radius:10px;
+    padding:13px 14px;font-size:13px;color:#CFE6F2;line-height:1.65;white-space:pre-wrap;
+    font-family:'Inter',system-ui,sans-serif}
+  .copy{margin-top:11px;background:var(--cyan);color:#04303a;border:none;border-radius:9px;
+    padding:10px 18px;font-size:13.5px;font-weight:800;cursor:pointer}
+  .copy:active{transform:scale(.97)}
+
+  /* Easter egg */
+  .egg{background:#FFF8F2;border:1px solid #FBE0CE;border-radius:14px;padding:16px 17px}
+  .egg h3{font-size:15px;color:var(--orange);margin-bottom:6px}
+  .egg p{font-size:13.5px;color:#7A5640;margin-bottom:8px}
+  .egg .ex{font-size:14px;color:var(--navy);background:#fff;border-radius:8px;
+    padding:8px 11px;margin-top:6px;border:1px solid #F2D9C6}
+
+  footer{text-align:center;color:#9AAABC;font-size:12px;margin-top:34px;line-height:1.7}
+  .note{font-size:12px;color:#9AAABC;text-align:center;margin-top:8px;font-style:italic}
+
+  /* Quiz */
+  .quiz-launch{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;
+    background:linear-gradient(135deg,#0A1628,#10324A);color:#fff;border:none;border-radius:14px;
+    padding:14px 18px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:16px;
+    box-shadow:var(--shadow)}
+  .quiz-launch:active{transform:scale(.99)}
+  .quiz-launch .em{font-size:20px}
+  .modal{position:fixed;inset:0;background:rgba(10,22,40,.72);display:none;
+    align-items:center;justify-content:center;z-index:99;padding:18px}
+  .modal.open{display:flex}
+  .qcard{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:22px 20px 24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .qprog{font-size:13px;color:#8595A8;font-weight:700;flex:1}
+  .qscore{font-size:13px;color:var(--cyan-d);font-weight:800}
+  .qclose{background:none;border:none;font-size:20px;color:#B7C2CF;cursor:pointer;line-height:1}
+  .qbar{height:6px;background:#EDF2F8;border-radius:6px;overflow:hidden;margin-bottom:18px}
+  .qbar i{display:block;height:100%;background:var(--cyan);transition:width .3s}
+  .qq{font-size:13px;color:#8595A8;font-weight:700;margin-bottom:3px}
+  .qzh{font-size:23px;font-weight:800;color:var(--navy);margin-bottom:18px;line-height:1.3}
+  .qopt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;
+    text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;transition:.15s;font-family:inherit}
+  .qopt:active{transform:scale(.99)}
+  .qopt .ot{font-size:18px;font-weight:700;color:var(--navy)}
+  .qopt .or{font-size:12.5px;color:var(--cyan-d);font-weight:600;flex:none}
+  .qopt.correct{background:#E8F8F0;border-color:var(--green)}
+  .qopt.wrong{background:#FDECEC;border-color:#E5484D}
+  .qnext{width:100%;background:var(--navy);color:#fff;border:none;border-radius:12px;
+    padding:13px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px;display:none}
+  .qnext.show{display:block}
+  .qresult{text-align:center;padding:10px 0}
+  .qresult .big{font-size:46px;font-weight:800;color:var(--cyan-d);margin:6px 0}
+  .qresult .msg{font-size:15px;color:var(--ink2);margin-bottom:18px}
+  .qresult .again{border:none;border-radius:12px;padding:12px 20px;font-size:14.5px;
+    font-weight:800;cursor:pointer;margin:4px;background:var(--cyan);color:#04303a}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag">🇹🇭</div>
+  <h1>泰語旅遊生存包</h1>
+  <p>專為「已經會中文」的人設計 — 你的聲調耳朵、SVO 語序、量詞概念全部派得上用場。30 天，只練開口說。</p>
+  <div class="badge">點 🔊 聽真人發音 · 拼音只是輔助</div>
+</header>
+
+<div class="wrap">
+
+  <!-- 30 天計畫 -->
+  <section>
+    <div class="sec-title"><span class="n">1</span>30 天開口計畫</div>
+    <p class="sec-sub">每天 15 分鐘：聽 5 句 → 跟著唸 → 用下方 AI 陪練演一次。完全不碰泰文字。</p>
+    <div class="weeks">
+      <div class="week">
+        <h3>第 1 週 · 站穩腳步</h3>
+        <div class="days">Day 1–7</div>
+        <ul>
+          <li>你好 / 謝謝 / 不好意思</li>
+          <li>句尾 khráp（禮貌魔法詞）</li>
+          <li>是・不是・要・不要</li>
+          <li>數字 1–10</li>
+          <li>多少錢 + 殺價三句</li>
+        </ul>
+        <div class="task">🎯 任務：去 7-11 用泰語買一瓶水</div>
+      </div>
+      <div class="week">
+        <h3>第 2 週 · 會吃飯</h3>
+        <div class="days">Day 8–14</div>
+        <ul>
+          <li>我要這個 / 給我菜單</li>
+          <li>不要辣 / 一點點辣</li>
+          <li>不要香菜 · 白開水</li>
+          <li>好吃 / 買單</li>
+          <li>外帶</li>
+        </ul>
+        <div class="task">🎯 任務：路邊攤點一碗麵不講英文</div>
+      </div>
+      <div class="week">
+        <h3>第 3 週 · 會移動</h3>
+        <div class="days">Day 15–21</div>
+        <ul>
+          <li>去機場 / 去這裡（給看地址）</li>
+          <li>請跳表 · 停這裡</li>
+          <li>左轉 / 右轉 / 直走</li>
+          <li>我有訂房 · wifi 密碼</li>
+          <li>廁所在哪</li>
+        </ul>
+        <div class="task">🎯 任務：搭一趟計程車全程泰語</div>
+      </div>
+      <div class="week">
+        <h3>第 4 週 · 會搏感情</h3>
+        <div class="days">Day 22–30</div>
+        <ul>
+          <li>你叫什麼名字</li>
+          <li>我來自台灣</li>
+          <li>很高興認識你</li>
+          <li>很漂亮 / 泰國人很好</li>
+          <li>總複習・真人實戰</li>
+        </ul>
+        <div class="task">🎯 任務：跟攤販閒聊 3 句以上</div>
+      </div>
+    </div>
+    <div class="howto">
+      💡 <b>為什麼你學得比外國人快：</b>泰語動詞不變化、沒時態、語序「我-吃-飯」跟中文一樣；完成式句尾加 láew（แล้ว），用法幾乎等於中文的「了」。最難的聲調，你的中文耳朵早就會玩了。
+    </div>
+  </section>
+
+  <!-- 聲調卡 -->
+  <section>
+    <div class="sec-title"><span class="n">2</span>5 個聲調速記卡</div>
+    <p class="sec-sub">不用背名稱，抓「嘴巴怎麼動」就好。注意：不能直接套中文四聲，但你「控制音高」的肌肉已經有了。</p>
+    <div class="tones">
+      <table>
+        <tr><th>符號</th><th>調</th><th>嘴巴怎麼動</th><th>範例</th></tr>
+        <tr><td class="tmark">a</td><td>中平</td><td>平平的，不上不下</td><td>kaa「卡」</td></tr>
+        <tr><td class="tmark">à</td><td>低</td><td>壓低、平著</td><td>màai</td></tr>
+        <tr><td class="tmark">â</td><td>降</td><td>從高往下摔（像中文第四聲）</td><td>mâi「不」</td></tr>
+        <tr><td class="tmark">á</td><td>高</td><td>拉高、繃緊往上頂</td><td>máa「馬」</td></tr>
+        <tr><td class="tmark">ǎ</td><td>升</td><td>先降再揚起（像在問「嗯？」）</td><td>mǎa「狗」</td></tr>
+      </table>
+    </div>
+    <p class="tone-note">同樣是 maa，五個調是五個意思 — 聲調錯了泰國人就聽不懂，這也是為什麼<b>耳朵</b>比拼音重要，多按 🔊 聽。</p>
+  </section>
+
+  <!-- 句庫 -->
+  <section>
+    <div class="sec-title"><span class="n">3</span>高頻情境句庫</div>
+    <p class="sec-sub">點分類篩選，點 🔊 聽發音。<span style="color:var(--orange);font-weight:700">橘標</span> = 一定要先背的。</p>
+    <button class="quiz-launch" onclick="openQuiz()"><span class="em">📝</span> 隨堂測驗 · 看中文猜泰語</button>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards"></div>
+    <p class="note">拼音只是給你對嘴的輔助，泰國各地拼法不統一 — 真正準的是 🔊 的聲音。</p>
+  </section>
+
+  <!-- AI 陪練 -->
+  <section>
+    <div class="sec-title"><span class="n">4</span>你的 AI 泰語陪練</div>
+    <p class="sec-sub">你最熟的招 — 用 ChatGPT 進階語音 / Gemini Live 當 24 小時泰語家教。複製這段貼進去：</p>
+    <div class="aibox">
+      <h3>🎙️ 語音對練 Prompt</h3>
+      <p>開語音模式，叫它跟你玩情境角色扮演，講錯就當場糾正聲調。</p>
+      <div class="prompt" id="promptText">你是我的泰語家教，我母語是中文、只要旅遊生活會話，完全不學泰文字。
+
+請用「情境角色扮演」跟我練習：你先扮演泰國的計程車司機 / 餐廳店員 / 攤販，用簡單泰語跟我互動，每句話都附上「羅馬拼音(標聲調) ＋ 中文意思」。
+
+我回答後，幫我做三件事：
+1. 糾正我的發音和聲調（明確說哪個字的調錯了、該怎麼修）
+2. 給我一個更道地的說法
+3. 丟下一句話繼續對話
+
+從「我走進一家路邊麵攤」開始。</div>
+      <button class="copy" onclick="copyPrompt()">📋 複製 Prompt</button>
+    </div>
+  </section>
+
+  <!-- 潮州彩蛋 -->
+  <section>
+    <div class="egg">
+      <h3>🥢 彩蛋：你早就會的泰語</h3>
+      <p>泰國華裔多是潮汕後代，泰語藏了不少潮州話借詞 — 尤其市場、食物。點下去聽聽看是不是很耳熟：</p>
+      <div class="card" style="margin-top:6px;box-shadow:none;border-color:#F2D9C6">
+        <div class="body">
+          <div class="th">ก๋วยเตี๋ยว</div>
+          <div class="rom">kǔay-tǐaw</div>
+          <div class="zh">粿條（河粉/粄條）</div>
+          <div class="tip">就是潮州話的「<b>粿條</b>」原音搬過去。點麵時超好用。</div>
+        </div>
+        <button class="play" onclick="speak('ก๋วยเตี๋ยว')">🔊</button>
+      </div>
+      <div class="ex">📌 小知識：在傳統市場殺價，老一輩泰國人有時直接用潮州話喊數字 — 你聽到「ji、sa、si」別驚訝，那是台語/潮州的二三四。</div>
+    </div>
+  </section>
+
+  <footer>
+    泰語旅遊生存包 · 為阿峰老師客製<br>
+    旅遊生活版 — 全程不碰泰文字，存到手機可離線當小抄
+  </footer>
+
+</div>
+
+<div class="modal" id="modal"><div class="qcard" id="qcard"></div></div>
+
+<script>
+/* ---------- 句庫資料 ---------- */
+const DATA = [
+  {cat:"問候禮貌", icon:"🙏", items:[
+    {th:"สวัสดีครับ", rom:"sà-wàt-dii khráp", zh:"你好", must:true,
+     tip:"<b>男生句尾加 khráp、女生加 khâ</b>，泰國人超在意這個禮貌詞，加了瞬間有禮貌。"},
+    {th:"ขอบคุณครับ", rom:"khàawp-khun khráp", zh:"謝謝", must:true},
+    {th:"ขอโทษครับ", rom:"khǎaw-thôot khráp", zh:"不好意思 / 對不起", must:true,
+     tip:"叫人、借過、道歉都用這句，萬用。"},
+    {th:"ไม่เป็นไร", rom:"mâi pen rai", zh:"沒關係 / 不客氣",
+     tip:"泰國的國民口頭禪，放輕鬆的意思。"},
+    {th:"ใช่", rom:"châi", zh:"對 / 是"},
+    {th:"ไม่ใช่", rom:"mâi châi", zh:"不是",
+     tip:"<b>mâi（不）</b>放動詞前面就是否定，跟中文一樣直覺。"},
+    {th:"ได้", rom:"dâai", zh:"可以 / 行"},
+    {th:"พูดไทยไม่ได้", rom:"phûut thai mâi dâai", zh:"我不會說泰語",
+     tip:"看到「mâi dâai＝不行/不會」這個組合，到處能用。"},
+    {th:"พูดอังกฤษได้ไหม", rom:"phûut ang-grìt dâai mǎi", zh:"你會說英文嗎？",
+     tip:"<b>句尾 mǎi＝嗎</b>，把任何句子變成問句，跟中文「…嗎」一模一樣。"},
+  ]},
+  {cat:"數字殺價", icon:"🔢", items:[
+    {th:"หนึ่ง / สอง / สาม", rom:"nèung / sǎawng / sǎam", zh:"1 / 2 / 3", must:true},
+    {th:"สี่ / ห้า / หก", rom:"sìi / hâa / hòk", zh:"4 / 5 / 6", must:true},
+    {th:"เจ็ด / แปด / เก้า / สิบ", rom:"jèt / pàet / kâo / sìp", zh:"7 / 8 / 9 / 10", must:true},
+    {th:"อันนี้เท่าไหร่", rom:"an-níi thâo-rài", zh:"這個多少錢？", must:true,
+     tip:"<b>thâo-rài＝多少</b>，逛街殺價第一句。"},
+    {th:"แพงไป", rom:"phaeng pai", zh:"太貴了",
+     tip:"想殺價先丟這句，再配下面那句。"},
+    {th:"ลดหน่อยได้ไหม", rom:"lót nàauy dâai mǎi", zh:"可以便宜一點嗎？", must:true},
+    {th:"เอาอันนี้", rom:"ao an-níi", zh:"我要這個",
+     tip:"<b>ao＝要</b>，指著東西講就成交。"},
+    {th:"ไม่เอา", rom:"mâi ao", zh:"不要 / 不用",
+     tip:"被推銷時揮手講這句最有效。"},
+  ]},
+  {cat:"吃飯點餐", icon:"🍜", items:[
+    {th:"ขอเมนู", rom:"khǎaw menu", zh:"給我菜單",
+     tip:"<b>khǎaw＝(請)給我</b>，要任何東西都用它開頭。"},
+    {th:"เอาอันนี้ครับ", rom:"ao an-níi khráp", zh:"我要這個", must:true,
+     tip:"看不懂菜名就指著圖片講這句，百分百通。"},
+    {th:"ไม่เผ็ด", rom:"mâi phèt", zh:"不要辣", must:true,
+     tip:"泰國的辣是真的辣，怕辣一定先講。"},
+    {th:"เผ็ดนิดหน่อย", rom:"phèt nít-nàauy", zh:"一點點辣就好"},
+    {th:"ไม่เอาผักชี", rom:"mâi ao phàk-chii", zh:"不要香菜",
+     tip:"討厭香菜的救命句。"},
+    {th:"น้ำเปล่า", rom:"náam plàao", zh:"白開水 / 礦泉水"},
+    {th:"อร่อย", rom:"à-ràauy", zh:"好吃！", must:true,
+     tip:"對老闆講這句，馬上跟你變朋友。"},
+    {th:"เช็คบิล", rom:"chék bin", zh:"買單 / 結帳", must:true,
+     tip:"從英文 check bill 來的，好記。"},
+    {th:"เอากลับบ้าน", rom:"ao klàp bâan", zh:"外帶（打包）"},
+  ]},
+  {cat:"交通搭車", icon:"🚕", items:[
+    {th:"ไปสนามบินครับ", rom:"pai sà-nǎam-bin khráp", zh:"去機場",
+     tip:"<b>pai＝去</b>，後面換地名就能去任何地方。"},
+    {th:"ไปที่นี่", rom:"pai thîi-nîi", zh:"去這裡（給司機看地址/地圖）", must:true,
+     tip:"地名不會唸？直接給看手機 + 講這句最穩。"},
+    {th:"เปิดมิเตอร์ได้ไหม", rom:"pèrt mí-ter dâai mǎi", zh:"可以跳表嗎？", must:true,
+     tip:"上車先講，避免被喊高價。mí-ter 就是 meter。"},
+    {th:"จอดตรงนี้", rom:"jàawt trong-níi", zh:"停這裡", must:true},
+    {th:"เลี้ยวซ้าย", rom:"líaw sáai", zh:"左轉"},
+    {th:"เลี้ยวขวา", rom:"líaw khwǎa", zh:"右轉"},
+    {th:"ตรงไป", rom:"trong pai", zh:"直走"},
+    {th:"ถึงแล้ว", rom:"thǔeng láaeo", zh:"到了",
+     tip:"句尾的 láaeo 就是「了」，是不是很親切。"},
+    {th:"เช่ามอเตอร์ไซค์", rom:"châo maaw-ter-sai", zh:"我要租機車",
+     tip:"島上、芭達雅常用。maaw-ter-sai 就是 motorcycle。"},
+    {th:"เติมน้ำมัน", rom:"term náam-man", zh:"加油",
+     tip:"náam-man＝油，加滿就講 term tem（เต็ม）。"},
+  ]},
+  {cat:"飯店住宿", icon:"🏨", items:[
+    {th:"จองห้องไว้ครับ", rom:"jaawng hâawng wái khráp", zh:"我有訂房",
+     tip:"check in 時講，配上護照就懂。"},
+    {th:"ห้องน้ำอยู่ไหน", rom:"hâawng-náam yùu nǎi", zh:"廁所在哪？", must:true,
+     tip:"<b>…yùu nǎi＝…在哪</b>，問任何地點都套這個。"},
+    {th:"ขอรหัสไวไฟ", rom:"khǎaw rá-hàt wai-fai", zh:"給我 wifi 密碼", must:true},
+    {th:"กี่โมง", rom:"kìi moong", zh:"幾點？",
+     tip:"問退房、問營業時間都用它。"},
+    {th:"ขอบิลด้วย", rom:"khǎaw bin dûay", zh:"給我收據"},
+  ]},
+  {cat:"緊急求助", icon:"🆘", items:[
+    {th:"ช่วยด้วย", rom:"chûay dûay", zh:"救命！", must:true},
+    {th:"ไม่สบาย", rom:"mâi sà-baai", zh:"我不舒服 / 我生病了", must:true,
+     tip:"sà-baai＝舒服，前面加 mâi 就是不舒服。"},
+    {th:"โรงพยาบาลอยู่ไหน", rom:"roong-phá-yaa-baan yùu nǎi", zh:"醫院在哪？"},
+    {th:"ฟังไม่เข้าใจ", rom:"fang mâi khâo-jai", zh:"我聽不懂", must:true},
+    {th:"พูดช้าๆได้ไหม", rom:"phûut cháa-cháa dâai mǎi", zh:"可以說慢一點嗎？", must:true,
+     tip:"聽不懂時的救星，比裝懂好太多。"},
+  ]},
+  {cat:"社交寒暄", icon:"💬", items:[
+    {th:"คุณชื่ออะไร", rom:"khun chûe à-rai", zh:"你叫什麼名字？",
+     tip:"<b>à-rai＝什麼</b>，問東西叫什麼也用它。"},
+    {th:"ผมชื่อ...", rom:"phǒm chûe ...", zh:"我叫…（男生自稱 phǒm）",
+     tip:"女生自稱用 chǎn（ฉัน），其餘照講。"},
+    {th:"ผมมาจากไต้หวัน", rom:"phǒm maa jàak tâi-wǎn", zh:"我來自台灣", must:true,
+     tip:"泰國人對台灣很友善，講這句常加分。"},
+    {th:"ยินดีที่ได้รู้จัก", rom:"yin-dii thîi dâai rúu-jàk", zh:"很高興認識你"},
+    {th:"สวยมาก", rom:"sǔay mâak", zh:"很漂亮",
+     tip:"mâak＝很/非常，放形容詞後面加強語氣。"},
+    {th:"คนไทยใจดี", rom:"khon-thai jai-dii", zh:"泰國人人真好",
+     tip:"jai-dii＝心好/善良，講了大家都開心。"},
+  ]},
+  {cat:"逛街購物", icon:"🛍️", items:[
+    {th:"ลองได้ไหม", rom:"laawng dâai mǎi", zh:"可以試穿 / 試一下嗎？", must:true},
+    {th:"มีสีอื่นไหม", rom:"mii sǐi ùen mǎi", zh:"有別的顏色嗎？",
+     tip:"mii＝有，sǐi＝顏色。"},
+    {th:"มีใหญ่กว่านี้ไหม", rom:"mii yài kwàa-níi mǎi", zh:"有大一點的嗎？",
+     tip:"把 yài（大）換成 lék（小）就是問小一點的。"},
+    {th:"ใหญ่ไป / เล็กไป", rom:"yài pai / lék pai", zh:"太大 / 太小"},
+    {th:"ถ่ายรูปได้ไหม", rom:"thàai-rûup dâai mǎi", zh:"可以拍照嗎？", must:true,
+     tip:"逛廟、拍美食、拍人前先問一句最有禮貌。"},
+    {th:"ดูเฉยๆ", rom:"duu chǒei-chǒei", zh:"我只是看看",
+     tip:"被熱情招呼又不想買時的萬用擋箭牌。"},
+    {th:"เอาถุงด้วย", rom:"ao thǔng dûay", zh:"要袋子",
+     tip:"thǔng＝袋子，超商結帳常問你要不要。"},
+  ]},
+  {cat:"按摩 SPA", icon:"💆", items:[
+    {th:"เอานวดแผนไทย", rom:"ao nûat phǎaen-thai", zh:"我要泰式按摩", must:true,
+     tip:"nûat＝按摩，到泰國必體驗。"},
+    {th:"นวดเท้า", rom:"nûat tháo", zh:"腳底按摩",
+     tip:"tháo＝腳，走累了最需要這個。"},
+    {th:"เบาๆหน่อย", rom:"bao-bao nàauy", zh:"輕一點", must:true,
+     tip:"疊字 bao-bao 是泰語很可愛的加強講法。"},
+    {th:"หนักๆหน่อย", rom:"nàk-nàk nàauy", zh:"重一點"},
+    {th:"เจ็บ", rom:"jèp", zh:"會痛！",
+     tip:"被按到痛點時喊這個，師傅會放輕。"},
+    {th:"ตรงนี้", rom:"trong-níi", zh:"這裡（指痠痛部位）"},
+    {th:"สบายมาก", rom:"sà-baai mâak", zh:"很舒服",
+     tip:"你已經會 mâi sà-baai（不舒服）了，拿掉 mâi 就是舒服。"},
+    {th:"ชั่วโมงละเท่าไหร่", rom:"chûa-moong-lá thâo-rài", zh:"一小時多少錢？"},
+  ]},
+];
+
+/* ---------- 渲染 ---------- */
+const chipsEl=document.getElementById('chips');
+const cardsEl=document.getElementById('cards');
+let active="全部";
+
+function renderChips(){
+  const cats=["全部",...DATA.map(d=>d.cat)];
+  chipsEl.innerHTML=cats.map(c=>{
+    const icon=c==="全部"?"⭐":(DATA.find(d=>d.cat===c)||{}).icon||"";
+    return `<div class="chip ${c===active?'active':''}" onclick="setCat('${c}')">${icon} ${c}</div>`;
+  }).join('');
+}
+function setCat(c){active=c;renderChips();renderCards();window.scrollTo({top:document.querySelector('#chips').offsetTop-70,behavior:'smooth'});}
+
+function cardHTML(it){
+  const must=it.must?'<span class="must">必背</span>':'';
+  const tip=it.tip?`<div class="tip">${it.tip}</div>`:'';
+  const safe=it.th.replace(/'/g,"\\'");
+  return `<div class="card">
+    <div class="body">
+      <div class="th">${it.th}${must}</div>
+      <div class="rom">${it.rom}</div>
+      <div class="zh">${it.zh}</div>${tip}
+    </div>
+    <button class="play" onclick="speak('${safe}')">🔊</button>
+  </div>`;
+}
+function renderCards(){
+  const groups=active==="全部"?DATA:DATA.filter(d=>d.cat===active);
+  cardsEl.innerHTML=groups.map(g=>
+    `<div class="cat-head">${g.icon} ${g.cat}</div>`+g.items.map(cardHTML).join('')
+  ).join('');
+}
+
+/* ---------- 泰語發音 (Web Speech API) ---------- */
+let thVoice=null;
+function loadVoices(){
+  const vs=speechSynthesis.getVoices();
+  thVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('th'))||null;
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){alert('這個瀏覽器不支援朗讀，建議用 Google 翻譯 App 聽發音');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='th-TH';
+  if(thVoice)u.voice=thVoice;
+  u.rate=.78;  // 放慢一點方便跟讀
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 複製 Prompt ---------- */
+function copyPrompt(){
+  const t=document.getElementById('promptText').innerText;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.querySelector('.copy');const o=b.innerText;
+    b.innerText='✓ 已複製！貼到 ChatGPT / Gemini';
+    setTimeout(()=>b.innerText=o,1900);
+  }).catch(()=>alert('複製失敗，請長按手動選取'));
+}
+
+/* ---------- 隨堂測驗 ---------- */
+let QZ={qs:[],i:0,score:0,locked:false};
+const ALL=()=>DATA.flatMap(d=>d.items);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function openQuiz(){
+  QZ.qs=shuf(ALL()).slice(0,10);QZ.i=0;QZ.score=0;
+  document.getElementById('modal').classList.add('open');
+  renderQ();
+}
+function closeQuiz(){
+  document.getElementById('modal').classList.remove('open');
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+}
+function renderQ(){
+  const c=document.getElementById('qcard');
+  if(QZ.i>=QZ.qs.length)return renderResult();
+  const q=QZ.qs[QZ.i];QZ.locked=false;
+  const distract=shuf(ALL().filter(x=>x.zh!==q.zh)).slice(0,3);
+  const opts=shuf([q,...distract]);
+  const pct=Math.round(QZ.i/QZ.qs.length*100);
+  c.innerHTML=
+    '<div class="qtop"><span class="qprog">第 '+(QZ.i+1)+' / '+QZ.qs.length+' 題</span>'+
+    '<span class="qscore">⭐ '+QZ.score+'</span>'+
+    '<button class="qclose" onclick="closeQuiz()">✕</button></div>'+
+    '<div class="qbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="qq">這句泰語怎麼說？</div>'+
+    '<div class="qzh">'+q.zh+'</div>'+
+    '<div id="qopts"></div>'+
+    '<button class="qnext" id="qnext" onclick="nextQ()">下一題 →</button>';
+  const box=document.getElementById('qopts');
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='qopt';
+    b.innerHTML='<span class="ot">'+o.th+'</span><span class="or">'+o.rom+'</span>';
+    b.onclick=()=>pick(b,o,q);
+    box.appendChild(b);
+  });
+}
+function pick(btn,opt,q){
+  if(QZ.locked)return;QZ.locked=true;
+  const correct=opt.zh===q.zh;
+  document.querySelectorAll('#qopts .qopt').forEach(b=>{
+    b.disabled=true;
+    if(b.querySelector('.ot').innerText===q.th)b.classList.add('correct');
+  });
+  if(correct)QZ.score++;else btn.classList.add('wrong');
+  speak(q.th);
+  document.querySelector('.qscore').innerText='⭐ '+QZ.score;
+  const n=document.getElementById('qnext');
+  n.classList.add('show');
+  n.innerText=(QZ.i+1>=QZ.qs.length)?'看成績 →':'下一題 →';
+}
+function nextQ(){QZ.i++;renderQ();}
+function renderResult(){
+  const s=QZ.score,t=QZ.qs.length;
+  const msg=s>=9?'太強了，根本當地人！👏':s>=7?'很可以，去泰國夠用了！':s>=4?'有底了，再多聽幾次 🔊':'別急，先從橘標必背的開始 💪';
+  document.getElementById('qcard').innerHTML=
+    '<div class="qtop"><span class="qprog">測驗結束</span>'+
+    '<button class="qclose" onclick="closeQuiz()">✕</button></div>'+
+    '<div class="qresult"><div class="big">'+s+' / '+t+'</div>'+
+    '<div class="msg">'+msg+'</div>'+
+    '<button class="again" onclick="openQuiz()">🔄 再來一次</button>'+
+    '<button class="again" style="background:#EDF2F8;color:#3A4A5E" onclick="closeQuiz()">回句庫</button></div>';
+}
+
+renderChips();renderCards();
+</script>
+</body>
+</html>
